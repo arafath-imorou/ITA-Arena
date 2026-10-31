@@ -35,6 +35,7 @@ export async function POST(request: Request) {
             const cx = info.width * 0.483;
             const cy = info.height * 0.442;
             const maxR = Math.min(info.width, info.height) * 0.395;
+            const bannerTopY = info.height * 0.665;
             let cleanedChecker = false;
 
             for (let y = 0; y < info.height; y++) {
@@ -46,10 +47,24 @@ export async function POST(request: Request) {
                         const r = data[idx];
                         const g = data[idx + 1];
                         const b = data[idx + 2];
-                        // Neutral bright gray or white checkerboard
-                        if (r >= 195 && g >= 195 && b >= 195 && Math.abs(r - g) <= 8 && Math.abs(g - b) <= 8 && Math.abs(r - b) <= 8) {
-                            data[idx + 3] = 0;
-                            cleanedChecker = true;
+                        
+                        if (y < bannerTopY) {
+                            // Upper photo cutout area: clear fake checkerboard to transparent alpha
+                            if (r >= 195 && g >= 195 && b >= 195 && Math.abs(r - g) <= 8 && Math.abs(g - b) <= 8 && Math.abs(r - b) <= 8) {
+                                data[idx + 3] = 0;
+                                cleanedChecker = true;
+                            }
+                        } else {
+                            // Bottom banner area (Je suis & heart): must remain 100% opaque solid white
+                            if (r >= 180 && g >= 180 && b >= 180) {
+                                data[idx] = 255;
+                                data[idx + 1] = 255;
+                                data[idx + 2] = 255;
+                                data[idx + 3] = 255;
+                                cleanedChecker = true;
+                            } else {
+                                data[idx + 3] = 255;
+                            }
                         }
                     }
                 }

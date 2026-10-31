@@ -127,8 +127,12 @@ export default function PhotoGenerator({ frameUrl, campaignId, campaignTitle = "
                 ctx.clip();
             } else if (isParakouCampaign) {
                 ctx.beginPath();
-                // Exact circular mask fitted to the Parakou frame cutout
+                // Circular mask fitted to the Parakou frame cutout
                 ctx.arc(522, 477, 408, 0, Math.PI * 2);
+                ctx.clip();
+                // Cut off strictly above the banner (y <= 730) so the photo can NEVER appear behind "Je suis" or the heart
+                ctx.beginPath();
+                ctx.rect(0, 0, CANVAS_SIZE, 730);
                 ctx.clip();
             }
 
