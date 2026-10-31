@@ -94,9 +94,9 @@ export default function CreateSupportCampaign() {
                 setError("La taille du fichier ne doit pas dépasser 10 MB.");
                 return;
             }
-            // Check type (PNG only)
-            if (file.type !== "image/png") {
-                setError("Veuillez uploader uniquement un fichier PNG transparent.");
+            // Check type (PNG or WebP)
+            if (file.type !== "image/png" && file.type !== "image/webp") {
+                setError("Veuillez uploader un fichier PNG ou WebP transparent.");
                 return;
             }
 
@@ -344,7 +344,7 @@ export default function CreateSupportCampaign() {
                                 
                                 <input
                                     type="file"
-                                    accept="image/png"
+                                    accept="image/png, image/webp"
                                     ref={fileInputRef}
                                     style={{ display: 'none' }}
                                     onChange={handleFileChange}

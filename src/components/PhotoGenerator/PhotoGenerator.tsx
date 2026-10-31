@@ -32,6 +32,8 @@ export default function PhotoGenerator({ frameUrl, campaignId, campaignTitle = "
     const isPolioCampaign = campaignId === 'dd87821d-684f-4715-8e7b-e383b2550664';
     const isSillageCampaign = campaignId === '17f27fb1-ed85-44d3-9dbd-fb026bd29d6f';
     const isPlageCampaign = campaignId === 'de0ffa65-8b89-4398-a768-ef2d4c35d29b';
+    const isParakouCampaign = (campaignTitle && campaignTitle.toLowerCase().includes('parakou')) || 
+                              (frameUrl && frameUrl.toLowerCase().includes('parakou'));
 
     // Load & Clean Frame Image (removes semi-transparent haze/veil residue in cutout area)
     useEffect(() => {
@@ -123,6 +125,11 @@ export default function PhotoGenerator({ frameUrl, campaignId, campaignTitle = "
                 // Exact Circular mask for Plage to cover the placeholder
                 ctx.arc(675, 360, 300, 0, Math.PI * 2); // Moved up to avoid text
                 ctx.clip();
+            } else if (isParakouCampaign) {
+                ctx.beginPath();
+                // Exact circular mask fitted to the Parakou frame cutout
+                ctx.arc(522, 477, 408, 0, Math.PI * 2);
+                ctx.clip();
             }
 
             // Move to center of canvas (or center of mask for specific campaigns)
@@ -136,6 +143,10 @@ export default function PhotoGenerator({ frameUrl, campaignId, campaignTitle = "
                 // Approximate center for the "Tous à la plage" frame
                 centerX = 675;
                 centerY = 360;
+            } else if (isParakouCampaign) {
+                // Exact center of the circular frame for Parakou
+                centerX = 522;
+                centerY = 477;
             }
 
             ctx.translate(centerX + offset.x, centerY + offset.y);
@@ -160,7 +171,7 @@ export default function PhotoGenerator({ frameUrl, campaignId, campaignTitle = "
             ctx.drawImage(frameImage, 0, 0, CANVAS_SIZE, CANVAS_SIZE);
         }
 
-    }, [userImage, frameImage, scale, rotation, offset, isPolioCampaign, isSillageCampaign, isPlageCampaign]);
+    }, [userImage, frameImage, scale, rotation, offset, isPolioCampaign, isSillageCampaign, isPlageCampaign, isParakouCampaign]);
 
     useEffect(() => {
         drawCanvas();
@@ -177,8 +188,8 @@ export default function PhotoGenerator({ frameUrl, campaignId, campaignTitle = "
             img.onload = () => {
                 setUserImage(img);
                 
-                // Auto scale to fit comfortably inside the frame's circle/cutout (~680px area)
-                const targetArea = CANVAS_SIZE * 0.65;
+                // Auto scale to fit comfortably inside the frame's circle/cutout
+                const targetArea = isParakouCampaign ? 408 * 2.1 : (CANVAS_SIZE * 0.65);
                 const initialScale = Math.max(
                     targetArea / img.width,
                     targetArea / img.height
