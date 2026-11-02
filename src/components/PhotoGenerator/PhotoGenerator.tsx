@@ -130,9 +130,9 @@ export default function PhotoGenerator({ frameUrl, campaignId, campaignTitle = "
                 // Circular mask fitted to the Parakou frame cutout
                 ctx.arc(522, 477, 408, 0, Math.PI * 2);
                 ctx.clip();
-                // Cut off lowered to y <= 758 so the photo is more visible while keeping "Je suis" and the heart 100% clean
+                // Cut off lowered to y <= 786 so the photo is maximally visible right above the banner while keeping "Je suis" and the heart 100% clean
                 ctx.beginPath();
-                ctx.rect(0, 0, CANVAS_SIZE, 758);
+                ctx.rect(0, 0, CANVAS_SIZE, 786);
                 ctx.clip();
             }
 

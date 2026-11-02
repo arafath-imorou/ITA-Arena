@@ -35,7 +35,7 @@ export async function POST(request: Request) {
             const cx = info.width * 0.483;
             const cy = info.height * 0.442;
             const maxR = Math.min(info.width, info.height) * 0.395;
-            const bannerTopY = info.height * 0.702;
+            const bannerTopY = info.height * 0.728;
             let cleanedChecker = false;
 
             for (let y = 0; y < info.height; y++) {
